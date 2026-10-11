@@ -107,5 +107,25 @@
     "hash_title_only": true,
     "adjacent": true,
     "enabled": true
+  },
+  {
+    "id": "bing-news-adjacent-congress",
+    "label": "Bing News: AI safety Congress Senate framework",
+    "type": "feed",
+    "url": "https://www.bing.com/news/search?q=AI+safety+Congress+Senate+framework&format=rss",
+    "require_keyword_in_title": true,
+    "hash_title_only": true,
+    "adjacent": true,
+    "enabled": true
+  },
+  {
+    "id": "bing-news-adjacent-plain",
+    "label": "Bing News: AI safety",
+    "type": "feed",
+    "url": "https://www.bing.com/news/search?q=AI+safety&format=rss",
+    "require_keyword_in_title": true,
+    "hash_title_only": true,
+    "adjacent": true,
+    "enabled": true
   }
 ]

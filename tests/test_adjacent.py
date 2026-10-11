@@ -283,7 +283,8 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("adjacent", rules)
         self.assertTrue(all(k in rules["adjacent"] for k in ("since", "strong", "weak", "min_weak", "require_context")))
         adj = {s["id"] for s in sources if s.get("adjacent")}
-        self.assertEqual(adj, {"sanders-press", "khanna-in-the-news", "bing-news-adjacent"})
+        self.assertEqual(adj, {"sanders-press", "khanna-in-the-news", "bing-news-adjacent",
+                               "bing-news-adjacent-congress", "bing-news-adjacent-plain"})
 
 
 if __name__ == "__main__":
