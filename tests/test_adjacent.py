@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
+from tests.frozen_clock import freeze_run_clock
 from watcher import run as runmod
 from watcher.page import record, render
 from watcher.pages import read_page_items
@@ -102,6 +103,7 @@ class LiveRunTests(unittest.TestCase):
             [{"id": "s", "label": "S", "type": "feed", "url": "u", "adjacent": True}]), encoding="utf-8")
         (self.d / "r.json").write_text(json.dumps(RULES), encoding="utf-8")
         (self.d / "l.json").write_text(json.dumps({"labchan_dir": str(self.d)}), encoding="utf-8")
+        self.addCleanup(freeze_run_clock().stop)  # fixtures are dated Oct 2026
 
     def run_live(self, *entries):
         lab = mock.Mock()

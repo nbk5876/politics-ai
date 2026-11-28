@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from tests.frozen_clock import freeze_run_clock
 from watcher import run as runmod
 from watcher.extract import extract
 from watcher.feeds import parse_feed
@@ -480,6 +481,7 @@ class PageTests(unittest.TestCase):
         self.assertIn("No matches in this period yet.", render([], self.now))
 
     def test_dry_run_writes_only_the_preview_page_and_live_run_archives_what_it_sent(self):
+        self.addCleanup(freeze_run_clock().stop)  # the feed item is dated Oct 2026
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
             feed = ('<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><id>a1</id>'
