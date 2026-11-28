@@ -59,7 +59,15 @@ def collect(sources, rules, state, baseline=False, log=print):
         else:
             state.record_failure("empty:" + src["id"])
         count = 0
+        seen_ids = set()
         for it in items:
+            if it["id"] in seen_ids:
+                # A feed can list two different items under one link (OpenAI's retell-ai: a 2026 and a 2025 post).
+                # The seen-store is keyed by id, so the pair would overwrite each other's hash and one of them
+                # would be re-reported as "updated" every run. Keep the first (newest) one.
+                log(f"skip a duplicate id in {src['id']}: {it['title'][:60]!r}")
+                continue
+            seen_ids.add(it["id"])
             if not it["id"]:
                 log(f"skip an item with no id and no link in {src['id']}: {it['title'][:60]!r}")
                 continue
